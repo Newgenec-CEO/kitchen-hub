@@ -1,0 +1,104 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+
+  /* Palette v2 — вишнёво-терракотовая */
+  --carbon-black: #1f1f1f;
+  --graphite: #2c2c2c;
+  --dark-raspberry: #79143d;
+  --toasted-almond: #c68e5e;
+  --parchment: #f5f0e9;
+  --soft-linen: #ede6dc;
+  --black-cherry: #520000;
+
+  /* Semantic tokens */
+  --background: var(--carbon-black);
+  --foreground: var(--parchment);
+  --card: var(--graphite);
+  --card-foreground: var(--parchment);
+  --popover: var(--graphite);
+  --popover-foreground: var(--parchment);
+  --primary: var(--dark-raspberry);
+  --primary-foreground: var(--parchment);
+  --secondary: var(--black-cherry);
+  --secondary-foreground: var(--soft-linen);
+  --muted: var(--graphite);
+  --muted-foreground: color-mix(in srgb, var(--toasted-almond) 72%, var(--soft-linen));
+  --accent: var(--toasted-almond);
+  --accent-foreground: var(--carbon-black);
+  --destructive: var(--black-cherry);
+  --destructive-foreground: var(--parchment);
+  --border: color-mix(in srgb, var(--parchment) 12%, transparent);
+  --input: transparent;
+  --input-background: var(--graphite);
+  --switch-background: var(--black-cherry);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--dark-raspberry);
+  --radius: 0.625rem;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Lato", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-carbon-black: var(--carbon-black);
+  --color-graphite: var(--graphite);
+  --color-dark-raspberry: var(--dark-raspberry);
+  --color-toasted-almond: var(--toasted-almond);
+  --color-parchment: var(--parchment);
+  --color-soft-linen: var(--soft-linen);
+  --color-black-cherry: var(--black-cherry);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+}
